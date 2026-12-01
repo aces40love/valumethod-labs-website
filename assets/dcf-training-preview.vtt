@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:02.000 --> 00:00:05.200
+We'll build a small office valuation with one tenant.
+
+00:00:05.740 --> 00:00:09.440
+You'll enter the lease and expenses, check the income, then save the
+
+00:00:09.440 --> 00:00:11.140
+project and produce your reports.
+
+00:00:11.720 --> 00:00:15.380
+We'll use simple practice figures so you can follow along and compare
+
+00:00:15.380 --> 00:00:17.780
+your answers. Here's where we'll finish.
+
+00:00:18.200 --> 00:00:22.880
+A property value of about $112,555.
+
+00:00:23.360 --> 00:00:26.700
+Use the setup file to install DCF Studio Beta.
+
+00:00:27.320 --> 00:00:32.280
+Once installation finishes, open DCF Studio Beta from the Windows Start menu,
+
+00:00:32.440 --> 00:00:36.920
+not the installer again. If you've been given the portable zip instead,
+
+00:00:37.120 --> 00:00:40.680
+right -click it in File Explorer and choose Extract All.
+
+00:00:41.240 --> 00:00:43.120
+Keep the extracted files together.
+
+00:00:43.840 --> 00:00:46.840
+Sign in with the account from your beta invitation and keep your
+
+00:00:46.840 --> 00:00:48.960
+internet connection available while you work.
+
+00:00:49.880 --> 00:00:53.900
+Click New, Choose Office and call it Training Office.
+
