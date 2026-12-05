@@ -20,7 +20,7 @@
       menuToggle.focus();
     }
   });
-  window.matchMedia('(min-width: 641px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', (event) => {
     if (event.matches) setMenuOpen(false);
   });
 
@@ -95,11 +95,23 @@
       const request = ++playbackRequest;
       if (unavailable) return;
       if (introVideo.ended) introVideo.currentTime = 0;
+      if (automatic) introVideo.muted = false;
       introVideo.autoplay = automatic;
       try {
         await introVideo.play();
-      } catch {
-        // Leave manual controls available if the browser blocks even silent autoplay.
+      } catch (error) {
+        if (automatic && request === playbackRequest && !unavailable) {
+          introVideo.muted = true;
+          // Make one muted fallback only when the browser denies audible autoplay.
+          if (error.name === 'NotAllowedError' && inView && !document.hidden &&
+              !reducedMotion.matches && !navigator.connection?.saveData) {
+            try {
+              await introVideo.play();
+            } catch {
+              // Keep explicit play and sound controls available if both attempts are blocked.
+            }
+          }
+        }
       } finally {
         if (request === playbackRequest) {
           introVideo.autoplay = false;
@@ -137,6 +149,7 @@
     });
     const handleIntroError = () => {
       unavailable = true;
+      introVideo.muted = true;
       pauseIntro();
       soundButton.disabled = true;
       playButton.disabled = true;
